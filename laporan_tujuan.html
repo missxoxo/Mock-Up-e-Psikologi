@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Transaksi Tujuan Tertinggi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        :root { --sidebar-width: 260px; --sidebar-bg: #0f172a; --primary-blue: #6366f1; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: #f4f6f9; overflow-x: hidden; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; position: fixed; left: 0; top: 0; background: linear-gradient(180deg, #0f172a, #0b1220); padding: 25px 18px; z-index: 1000; border-right: 1px solid rgba(255,255,255,0.05); box-shadow: 5px 0 25px rgba(0,0,0,0.25); }
+        .logo-area { text-align: center; margin-bottom: 40px; }
+        .logo-area img { width: 55px; margin-bottom: 12px; }
+        .logo-text { font-size: 22px; font-weight: 700; background: linear-gradient(90deg, #facc15, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .menu-item { display: flex; align-items: center; gap: 12px; padding: 13px 15px; margin-bottom: 6px; border-radius: 14px; color: #94a3b8; text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
+        .menu-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .menu-item.active { background: linear-gradient(90deg, #22d3ee, #4ade80); color: #052e2b; font-weight: 600; }
+        .submenu { background-color: transparent; padding-left: 15px; }
+        .menu-item.nested { font-size: 0.9rem; padding: 10px 15px; border-radius: 12px; }
+        .content { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; }
+        .filter-header { background: #fff; padding: 10px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+        .header-right { display: flex; align-items: center; gap: 25px; }
+        .profile-img-container { width: 45px; height: 45px; position: relative; }
+        .profile-img-container img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0; }
+        
+        /* Style Asal Laporan Tujuan */
+        .card-box { background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin: 0 40px 40px 40px; }
+        .title { font-size: 28px; font-weight: 700; margin-bottom: 25px; color: #f97316; }
+        .table thead { background: #f1f5f9; font-weight: 600; }
+        .btn-export { background: #f97316; color: #fff; border-radius: 12px; padding: 10px 18px; font-weight: 600; border: none; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Coat_of_arms_of_Malaysia.svg">
+            <div class="logo-text">e-Psikologi</div>
+        </div>   
+        <div class="menu-container"><a href="index.html" class="menu-item"><i class="ri-dashboard-3-line"></i> Halaman Utama</a></div>
+        
+        <div class="menu-container">
+            <a href="#" class="menu-item">
+                <i class="ri-dashboard-3-line"></i> Janji Temu
+            </a>
+        </div>
+        
+        <div class="menu-container"><a href="#" class="menu-item active"><i class="ri-file-chart-line"></i> Laporan</a>
+            <div class="submenu">
+                <a href="laporan_jabatan.html" class="menu-item nested" style="color: #60a5fa;"><i class="ri-building-4-line"></i> Jabatan</a>
+                <a href="laporan_bahagian.html" class="menu-item nested" style="color: #60a5fa;"><i class="ri-building-4-line"></i> Bahagian</a>
+                <a href="laporan_tujuan.html" class="menu-item nested active" style="color: #052e2b;"><i class="ri-building-4-line"></i> Tujuan</a>
+                <a href="laporan_ujian.html" class="menu-item nested" style="color: #60a5fa;"><i class="ri-building-4-line"></i> Ujian</a>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="filter-header">
+            <div class="header-left"><h5 class="mb-0 fw-bold text-muted"></h5></div>
+            <div class="header-right"><div class="notification-btn" style="font-size: 24px; color: #64748b;"><i class="ri-notification-3-line"></i></div>
+            <div class="profile-img-container"><img src="https://i.pravatar.cc/150?u=fatimah" alt="User"></div></div>
+        </div>
+        <div class="card-box">
+            <div class="title">Laporan Transaksi Tujuan Penggunaan Tertinggi</div>
+            <div class="row mb-4"><div class="col-md-4"><label>Tujuan Penggunaan</label><select class="form-select"><option>-- Semua --</option><option>Sesi Kaunseling Individu</option><option>Penilaian Kendiri</option></select></div></div>
+            <div class="d-flex justify-content-between mb-3"><input type="text" class="form-control w-25" placeholder="Carian"><button class="btn-export">Export</button></div>
+            <table class="table align-middle"><thead><tr><th>TUJUAN</th><th>JUMLAH TRANSAKSI</th><th>TINDAKAN</th></tr></thead>
+            <tbody><tr><td>Sesi Kaunseling Individu</td><td>20</td><td><button class="btn btn-warning btn-sm">Lihat Butiran</button></td></tr></tbody></table>
+        </div>
+    </div>
+</body>
+</html>
