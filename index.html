@@ -403,9 +403,20 @@ body{
     }
     #print-area * { visibility: visible !important; }
     .apexcharts-canvas { display: block !important; }
+    .print-legend-table { 
+        width: 100%; 
+        border-collapse: collapse; 
+        margin-top: 20px; 
+        font-size: 10px;
+    }
+    .print-legend-table th, .print-legend-table td { 
+        border: 1px solid #ddd; 
+        padding: 6px; 
+        text-align: left; 
+    }
+    .print-legend-table th { background-color: #f8fafc !important; font-weight: bold; }
 }
 
-/* FIX: KURANGKAN PADDING TOP & SCROLLBAR MOUSEWHEEL */
 .scroll-fix-wrapper {
     flex: 1;
     overflow-y: scroll !important;
@@ -424,48 +435,21 @@ body{
 .scroll-fix-wrapper::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 .scroll-fix-wrapper::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-/* MODEN TOOLTIP CSS */
 .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
-    opacity: 0.5;
-    background: #94a3b8;
-    position: relative;
-    transition: all 0.3s ease;
+    width: 12px; height: 12px; opacity: 0.5; background: #94a3b8;
+    position: relative; transition: all 0.3s ease;
 }
-
 .swiper-pagination-bullet-active {
-    opacity: 1;
-    background: var(--primary-blue) !important;
-    transform: scale(1.3);
+    opacity: 1; background: var(--primary-blue) !important; transform: scale(1.3);
 }
-
 .swiper-pagination-bullet::after {
-    content: attr(data-title);
-    position: absolute;
-    right: 35px;
-    top: 50%;
-    transform: translateY(-50%) translateX(10px);
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-    pointer-events: none;
+    content: attr(data-title); position: absolute; right: 35px; top: 50%;
+    transform: translateY(-50%) translateX(10px); background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px); color: white; padding: 6px 14px; border-radius: 8px;
+    font-size: 12px; font-weight: 500; white-space: nowrap; opacity: 0; visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 4px 15px rgba(0,0,0,0.15); pointer-events: none;
 }
-
-.swiper-pagination-bullet:hover::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-50%) translateX(0);
-}
+.swiper-pagination-bullet:hover::after { opacity: 1; visibility: visible; transform: translateY(-50%) translateX(0); }
 
 </style>
 </head>
@@ -628,8 +612,15 @@ body{
 
             <div class="swiper-slide">
                 <div class="chart-container">
-                    <div class="card card-custom-pie p-4">
-                        <div class="chart-title-pie mb-3 text-center">Keseluruhan Ujian Psikologi (Selesai Menjawab)</div>
+                    <div class="card card-custom-pie p-4 printable-card">
+                        <div class="chart-header">
+                            <div class="chart-title-pie mb-0 text-center w-100 chart-title">Peratus dan Bilangan Keseluruhan Ujian Psikologi (Selesai Menjawab)</div>
+                            <div class="burger-btn" onclick="toggleMenu('menuOverall')"><i class="ri-more-2-fill"></i></div>
+                            <div class="custom-dropdown" id="menuOverall">
+                                <a class="dropdown-item" onclick="exportToExcel('overall')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'overallChartInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                            </div>
+                        </div>
                         <div id="overallChart"></div>
                     </div>
                 </div>
@@ -654,11 +645,11 @@ body{
                         <div class="col-md-6">
                             <div class="card border-0 shadow-sm p-4 printable-card h-100">
                                 <div class="chart-header">
-                                    <div class="chart-title">Bilangan Pengguna Mengikut Jantina</div>
+                                    <div class="chart-title">Peratus dan Bilangan Pengguna Mengikut Jantina (Selesai Menjawab)</div>
                                     <div class="burger-btn" onclick="toggleMenu('menuJantina')"><i class="ri-more-2-fill"></i></div>
                                     <div class="custom-dropdown" id="menuJantina">
                                         <a class="dropdown-item" onclick="exportToExcel('jantina')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
-                                        <a class="dropdown-item" onclick="prepareAndPrint(this)"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                                        <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartJantinaInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
                                     </div>
                                 </div>
                                 <div id="chartJantina"></div>
@@ -667,11 +658,11 @@ body{
                         <div class="col-md-6">
                             <div class="card border-0 shadow-sm p-4 printable-card h-100">
                                 <div class="chart-header">
-                                    <div class="chart-title">Bilangan Pengguna Mengikut Kumpulan Perkhidmatan</div>
+                                    <div class="chart-title">Peratus dan Bilangan Pengguna Mengikut Kumpulan Perkhidmatan (Selesai Menjawab)</div>
                                     <div class="burger-btn" onclick="toggleMenu('menuKlasifikasi')"><i class="ri-more-2-fill"></i></div>
                                     <div class="custom-dropdown" id="menuKlasifikasi">
                                         <a class="dropdown-item" onclick="exportToExcel('klasifikasi')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
-                                        <a class="dropdown-item" onclick="prepareAndPrint(this)"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                                        <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartKlasifikasiInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
                                     </div>
                                 </div>
                                 <div id="chartKlasifikasi"></div>
@@ -687,11 +678,11 @@ body{
                         <div class="col-md-6">
                             <div class="card border-0 shadow-sm p-4 printable-card h-100">
                                 <div class="chart-header">
-                                    <div class="chart-title">Bilangan dan peratus pengguna selesai menjawab mengikut tujuan pengambilan Ujian</div>
+                                    <div class="chart-title">Peratus dan Bilangan Pengguna mengikut Tujuan Pengambilan Ujian (Selesai Menjawab)</div>
                                     <div class="burger-btn" onclick="toggleMenu('menuTujuan')"><i class="ri-more-2-fill"></i></div>
                                     <div class="custom-dropdown" id="menuTujuan">
                                         <a class="dropdown-item" onclick="exportToExcel('tujuan')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
-                                        <a class="dropdown-item" onclick="prepareAndPrint(this)"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                                        <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartTujuanUjianInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
                                     </div>
                                 </div>
                                 <div id="chartTujuanUjian"></div>
@@ -700,11 +691,11 @@ body{
                         <div class="col-md-6">
                             <div class="card border-0 shadow-sm p-4 printable-card h-100">
                                 <div class="chart-header">
-                                    <div class="chart-title">Bilangan dan peratus janji temu Baharu, Selesai dan Tidak Hadir</div>
+                                    <div class="chart-title">Peratus dan Bilangan Janji Temu Baharu, Selesai dan Tidak Hadir</div>
                                     <div class="burger-btn" onclick="toggleMenu('menuJanjiTemu')"><i class="ri-more-2-fill"></i></div>
                                     <div class="custom-dropdown" id="menuJanjiTemu">
                                         <a class="dropdown-item" onclick="exportToExcel('janjitemu')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
-                                        <a class="dropdown-item" onclick="prepareAndPrint(this)"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                                        <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartStatusJanjiTemuInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
                                     </div>
                                 </div>
                                 <div id="chartStatusJanjiTemu"></div>
@@ -718,11 +709,11 @@ body{
                 <div class="chart-container">
                     <div class="card border-0 shadow-sm p-4 printable-card h-100 d-flex flex-column">
                         <div class="chart-header">
-                            <div class="chart-title" style="font-size:16px;">Bilangan dan peratus pengguna selesai menjawab mengikut klasifikasi Jabatan dan Agensi</div>
+                            <div class="chart-title" style="font-size:16px;">Peratus dan Bilangan Pengguna mengikut Klasifikasi Jabatan dan Agensi (Selesai Menjawab)</div>
                             <div class="burger-btn" onclick="toggleMenu('menuMOF')"><i class="ri-more-2-fill"></i></div>
                             <div class="custom-dropdown" id="menuMOF">
                                 <a class="dropdown-item" onclick="exportToExcel('mof')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
-                                <a class="dropdown-item" onclick="prepareAndPrint(this)"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartMOFStackedInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
                             </div>
                         </div>
                         <div style="flex:1; overflow:auto;">
@@ -736,17 +727,101 @@ body{
                 <div class="chart-container">
                     <div class="card border-0 shadow-sm p-4 printable-card h-100 d-flex flex-column" style="overflow: visible !important;">
                         <div class="chart-header">
-                            <div class="chart-title" style="font-size:16px;">Pengguna Selesai Menjawab Mengikut Bahagian Perbendaharaan Malaysia (%)</div>
+                            <div class="chart-title" style="font-size:16px;">Peratus dan Bilangan Pengguna mengikut Bahagian di Perbendaharaan Malaysia - MOF (Selesai Menjawab)</div>
                             <div class="burger-btn" onclick="toggleMenu('menuBahagianMOF')"><i class="ri-more-2-fill"></i></div>
                             <div class="custom-dropdown" id="menuBahagianMOF">
                                 <a class="dropdown-item" onclick="exportToExcel('bahagian')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
-                                <a class="dropdown-item" onclick="prepareAndPrint(this)"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartBahagianMOFInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
                             </div>
                         </div>
                         
                         <div class="scroll-fix-wrapper swiper-no-swiping" id="chart-scroll-area">
                             <div class="inner-chart-holder">
                                 <div id="chartBahagianMOF"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="chart-container">
+                    <div class="card border-0 shadow-sm p-4 printable-card h-100 d-flex flex-column" style="overflow: visible !important;">
+                        <div class="chart-header">
+                            <div class="chart-title" style="font-size:16px;">Peratus dan Bilangan Pengguna mengikut Klasifikasi Bahagian di Jabatan Kastam Diraja Malaysia - JKDM (Selesai Menjawab)</div>
+                            <div class="burger-btn" onclick="toggleMenu('menuBahagianJKDM')"><i class="ri-more-2-fill"></i></div>
+                            <div class="custom-dropdown" id="menuBahagianJKDM">
+                                <a class="dropdown-item" onclick="exportToExcel('jkdm')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartBahagianJKDMInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                            </div>
+                        </div>
+                        
+                        <div class="scroll-fix-wrapper swiper-no-swiping" id="chart-scroll-jkdm">
+                            <div class="inner-chart-holder">
+                                <div id="chartBahagianJKDM"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="chart-container">
+                    <div class="card border-0 shadow-sm p-4 printable-card h-100 d-flex flex-column" style="overflow: visible !important;">
+                        <div class="chart-header">
+                            <div class="chart-title" style="font-size:16px;">Peratus dan Bilangan Pengguna mengikut Klasifikasi Bahagian di Jabatan Akauntan Negara Malaysia - JANM (Selesai Menjawab)</div>
+                            <div class="burger-btn" onclick="toggleMenu('menuBahagianJANM')"><i class="ri-more-2-fill"></i></div>
+                            <div class="custom-dropdown" id="menuBahagianJANM">
+                                <a class="dropdown-item" onclick="exportToExcel('janm')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartBahagianJANMInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                            </div>
+                        </div>
+                        
+                        <div class="scroll-fix-wrapper swiper-no-swiping" id="chart-scroll-janm">
+                            <div class="inner-chart-holder">
+                                <div id="chartBahagianJANM"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="chart-container">
+                    <div class="card border-0 shadow-sm p-4 printable-card h-100 d-flex flex-column" style="overflow: visible !important;">
+                        <div class="chart-header">
+                            <div class="chart-title" style="font-size:16px;">Peratus dan Bilangan Pengguna mengikut Klasifikasi Bahagian di Jabatan Penilaian dan Perkhidmatan Harta - JPPH (Selesai Menjawab)</div>
+                            <div class="burger-btn" onclick="toggleMenu('menuBahagianJPPH')"><i class="ri-more-2-fill"></i></div>
+                            <div class="custom-dropdown" id="menuBahagianJPPH">
+                                <a class="dropdown-item" onclick="exportToExcel('jpph')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartBahagianJPPHInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                            </div>
+                        </div>
+                        
+                        <div class="scroll-fix-wrapper swiper-no-swiping" id="chart-scroll-jpph">
+                            <div class="inner-chart-holder">
+                                <div id="chartBahagianJPPH"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="chart-container">
+                    <div class="card border-0 shadow-sm p-4 printable-card h-100 d-flex flex-column" style="overflow: visible !important;">
+                        <div class="chart-header">
+                            <div class="chart-title" style="font-size:16px;">Peratus dan Bilangan Pengguna mengikut Klasifikasi Bahagian di Lembaga Pembangunan Langkawi - LADA (Selesai Menjawab)</div>
+                            <div class="burger-btn" onclick="toggleMenu('menuBahagianLADA')"><i class="ri-more-2-fill"></i></div>
+                            <div class="custom-dropdown" id="menuBahagianLADA">
+                                <a class="dropdown-item" onclick="exportToExcel('lada')"><i class="ri-file-excel-2-line text-success"></i> Muat Turun Excel</a>
+                                <a class="dropdown-item" onclick="prepareAndPrint(this, 'chartBahagianLADAInst')"><i class="ri-printer-line text-primary"></i> Cetak Graf</a>
+                            </div>
+                        </div>
+                        
+                        <div class="scroll-fix-wrapper swiper-no-swiping" id="chart-scroll-lada">
+                            <div class="inner-chart-holder">
+                                <div id="chartBahagianLADA"></div>
                             </div>
                         </div>
                     </div>
@@ -766,6 +841,10 @@ body{
 const TOTAL_OVERALL_USERS_COMPLETED = 1200;
 
 const chartDataStore = {
+    overall: { 
+        cat: ["Ujian Penilaian Stres (PSS-10)", "Depression, Anxiety and Stress Scale (DASS-21)", "Inventori Tahap Kemarahan Individu (NAS-PI)", "Penilaian Gaya Pengurusan Konflik (TKI)", "Ujian Skala Harga Diri Rosenberg (RSES)", "Soal Selidik Komitmen Organisasi (OCQ)"], 
+        val: [149, 100, 34, 25, 23, 17] 
+    },
     bar: { cat: ['NAS-PI', 'DASS-21', 'TKI', 'OCQ', 'PSS-10', 'RSES'], val: [2, 1, 1, 1, 1, 0] },
     donut: { cat: ['MOF', 'JKDM', 'JANM', 'JPPH', 'LADA'], val: [30, 20, 25, 15, 10] },
     jantina: { cat: ['Lelaki', 'Perempuan'], val: [60, 40] },
@@ -777,7 +856,8 @@ const chartDataStore = {
     janjitemu: { cat: ['Baharu', 'Selesai', 'Tidak Hadir'], val: [45, 120, 15] },
     mof: { 
         cat: ['MOF', 'JKDM', 'JANM', 'JPPH', 'LADA'],
-        naspi: [2, 5, 1, 4, 2], dass21: [1, 3, 2, 5, 1], tki: [1, 2, 4, 3, 1], ocq: [1, 4, 1, 2, 3], pss10: [1, 3, 5, 1, 2], rses: [0, 1, 2, 1, 1]
+        naspi: [2, 5, 1, 4, 2], dass21: [1, 3, 2, 5, 1], tki: [1, 2, 4, 3, 1], ocq: [1, 4, 1, 2, 3], pss10: [1, 3, 5, 1, 2], rses: [0, 1, 2, 1, 1],
+        testNames: ['Inventori Tahap Kemarahan Individu (NAS-PI)', 'Depression, Anxiety and Stress Scale (DASS-21)', 'Penilaian Gaya Pengurusan Konflik (TKI)', 'Soal Selidik Komitmen Organisasi (OCQ)', 'Ujian Penilaian Stres (PSS-10)', 'Ujian Skala Harga Diri Rosenberg (RSES)']
     },
     bahagian: {
         cat: ["Pejabat Menteri", "INT", "TAX", "RPM", "FED", "SID", "PAM", "SBM", "GPD", "BKSK", "GIC", "ITD", "BUU", "NBO", "PPK", "PKCP", "Sabah", "Sarawak", "TRK", "ADP", "UI", "Pantau Madani", "UKK"],
@@ -791,203 +871,275 @@ const chartDataStore = {
             "Tribunal Rayuan Kastam (TRK)", "Unit Audit Dalam Perbendaharaan (ADP)", "Unit Integriti (UI)", "Unit Pantau Madani", "Unit Komunikasi Korporat (UKK)"
         ],
         val: [360, 240, 180, 120, 120, 60, 30, 30, 30, 30, 30, 30, 30, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+    },
+    jkdm: {
+        cat: ["Pejabat KP", "Penguatkuasaan", "Khidmat Pengurusan", "IT", "Perancangan Korporat", "Perkastaman", "Cukai Dalam Negeri", "Perkhidmatan Teknik", "Pengurusan Pematuhan", "Perundangan", "Integriti", "Audit Kastam"],
+        full: ["Pejabat Ketua Pengarah Kastam", "Bahagian Penguatkuasaan", "Bahagian Khidmat Pengurusan dan Sumber Manusia", "Bahagian Teknologi Maklumat", "Bahagian Perancangan Korporat", "Bahagian Perkastaman", "Bahagian Cukai Dalam Negeri", "Bahagian Perkhidmatan Teknik", "Bahagian Pengurusan Pematuhan", "Bahagian Perundangan", "Cawangan Integriti", "Cawangan Audit Kastam"],
+        val: [75, 150, 100, 80, 60, 90, 70, 50, 40, 20, 10, 5]
+    },
+    janm: {
+        cat: ["P. Tertinggi", "Perakaunan & Pengurusan", "Operasi Pusat & Agensi", "Wang Tidak Dituntut", "Perakaunan Akruan", "Operasi Pejabat Perakaunan", "BPTM", "BKP", "Audit Dalam", "BA MOF", "IPN", "UI", "UUU"],
+        full: ["Pengurusan Tertinggi", "Bahagian Pembangunan Perakaunan dan Pengurusan (BPPP)", "Bahagian Perkhidmatan Operasi Pusat Dan Agensi (BPOPA)", "Bahagian Pengurusan Wang Tak Dituntut (BWTD)", "Pasukan Pelaksanaan Perakaunan Akruan (PPPA)", "Bahagian Pengurusan Operasi Pejabat Perakaunan (BPOPP)", "Bahagian Pengurusan Teknologi Maklumat (BPTM)", "Bahagian Khidmat Perunding (BKP)", "Bahagian Pengurusan Audit Dalam (BPAD)", "Bahagian Akaun Kementerian Kewangan (BA MOF)", "Institut Perakaunan Negara (IPN)", "Unit Integriti (UI)", "Unit Undang-undang (UUU)"],
+        val: [50, 60, 70, 40, 55, 45, 65, 20, 15, 10, 10, 5, 5]
+    },
+    jpph: {
+        cat: ["P. Tertinggi", "VIS", "Penswastaan", "Loji", "Perancangan", "Perundingan", "Pampasan", "NAPIC", "UKK", "Integriti", "BKP", "IT", "Penilaian"],
+        full: ["Pengurusan Tertinggi", "Pasukan Projek Valuation Information System (VIS)", "Bahagian Penswastaan dan Pelaburan Strategik", "Bahagian Loji, Jentera dan Peralatan", "Bahagian Perancangan Strategik dan Standard Amalan", "Bahagian Perundingan Harta", "Bahagian Pampasan dan Perujukan Mahkamah", "Napic", "Unit Komunikasi Korporat", "Unit Integriti dan Pengauditan", "Bahagian Khidmat Pengurusan", "Bahagian Teknologi Maklumat", "Bahagian Penilaian dan Perkhidmatan Harta"],
+        val: [30, 40, 35, 25, 30, 45, 20, 20, 15, 10, 10, 10, 5]
+    },
+    lada: {
+        cat: ["Pej. Ketua", "Pej. Timbalan Ketua (M)", "Pej. Timbalan Ketua (P&P)", "Pelancongan", "Kewangan", "Sumber Manusia", "Pelaburan", "Perancangan", "Teknikal", "IT", "Audit", "UU", "Korporat", "Integriti", "Pemantauan"],
+        full: ["Pejabat Ketua Pegawai Eksekutif", "Pejabat Timbalan Ketua Pegawai Eksekutif (Pengurusan)", "Pejabat Timbalan Ketua Pegawai Eksekutif (Perancangan & Pembangunan)", "Bahagian Pelancongan", "Bahagian Kewangan", "Bahagian Sumber Manusia Dan Khidmat Pengurusan", "Bahagian Pelaburan Dan Pemudahcara Perniagaan", "Bahagian Perancangan", "Bahagian Kejuruteraan Teknikal", "Bahagian Teknologi Maklumat", "Unit Audit Dalam", "Unit Undang-Undang", "Unit Khidmat Korporat", "Unit Integriti", "Unit Pemantauan Dan Pelaksanaan"],
+        val: [30, 25, 25, 40, 30, 35, 45, 20, 20, 15, 5, 5, 5, 3, 2]
     }
 };
 
-/* TITLES UNTUK TOOLTIP */
-const slideTitles = [
-    "Rumusan Keseluruhan",
-    "Analisis Ujian Psikologi",
-    "Pecahan Skor Ujian",
-    "Demografi Pengguna",
-    "Tujuan & Janji Temu",
-    "Pecahan Jabatan/Agensi",
-    "Statistik Bahagian MOF"
-];
+const slideTitles = [ "Rumusan Keseluruhan", "Analisis Ujian Psikologi", "Pecahan Skor Ujian", "Demografi Pengguna", "Tujuan & Janji Temu", "Pecahan Jabatan/Agensi", "Statistik Bahagian MOF", "Statistik Bahagian JKDM", "Statistik Bahagian JANM", "Statistik Bahagian JPPH", "Statistik Bahagian LADA" ];
 
-/* CONFIG SWIPER */
 const swiper = new Swiper(".dashboardSwiper", { 
-    direction: "vertical", 
-    slidesPerView: 1, 
-    speed: 900, 
-    mousewheel: {
-        forceToAxis: true,
-        releaseOnEdges: true, 
-        sensitivity: 0.5 
-    },
-    noSwiping: true,
-    noSwipingClass: 'swiper-no-swiping',
-    pagination: { 
-        el: ".swiper-pagination", 
-        clickable: true,
-        renderBullet: function (index, className) {
-            // Gunakan data-title untuk dipaparkan melalui CSS ::after
-            return '<span class="' + className + '" data-title="' + slideTitles[index] + '"></span>';
-        }
-    }
+    direction: "vertical", slidesPerView: 1, speed: 900, mousewheel: { forceToAxis: true, releaseOnEdges: true, sensitivity: 0.5 },
+    noSwiping: true, noSwipingClass: 'swiper-no-swiping',
+    pagination: { el: ".swiper-pagination", clickable: true, renderBullet: (i, className) => `<span class="${className}" data-title="${slideTitles[i]}"></span>` }
 });
 
-const chartArea = document.getElementById('chart-scroll-area');
-chartArea.addEventListener('wheel', function(e) {
-    const delta = e.deltaY;
-    const contentHeight = chartArea.scrollHeight;
-    const visibleHeight = chartArea.offsetHeight;
-    const scrollTop = chartArea.scrollTop;
-
-    if (delta < 0 && scrollTop > 0) {
+function attachScrollLogic(areaId) {
+    const chartArea = document.getElementById(areaId);
+    if(!chartArea) return;
+    chartArea.addEventListener('wheel', function(e) {
+        const delta = e.deltaY;
+        const contentHeight = chartArea.scrollHeight;
+        const visibleHeight = chartArea.offsetHeight;
+        const scrollTop = chartArea.scrollTop;
+        if (delta < 0 && scrollTop <= 0) return;
+        else if (delta > 0 && Math.ceil(scrollTop + visibleHeight) >= contentHeight) return;
         e.stopPropagation();
-    }
-    else if (delta > 0 && scrollTop + visibleHeight < contentHeight) {
-        e.stopPropagation();
-    }
-}, { passive: false });
+    }, { passive: false });
+}
+attachScrollLogic('chart-scroll-area'); 
+attachScrollLogic('chart-scroll-jkdm');
+attachScrollLogic('chart-scroll-janm');
+attachScrollLogic('chart-scroll-jpph');
+attachScrollLogic('chart-scroll-lada');
 
-new ApexCharts(document.querySelector("#overallChart"), {
-    chart: { type: 'donut', height: 380 },
-    series: [149,100,34,25,23,17],
-    labels: ["PSS-10", "DASS-21", "NAS-PI", "TKI", "RSES", "OCQ"],
+// STORE CHART INSTANCES GLOBALLY
+window.chartInstances = {};
+
+window.chartInstances.overallChartInst = new ApexCharts(document.querySelector("#overallChart"), {
+    chart: { type: 'donut', height: 450 }, 
+    series: chartDataStore.overall.val, 
+    labels: chartDataStore.overall.cat,
     colors: ["#6c757d", "#7c4dff", "#4caf50", "#ff5252", "#ffb300", "#00acc1"],
-    plotOptions: { pie: { donut: { size: '65%', labels: { show: true, total: { show: true, label: 'JUMLAH' } } } } },
-    legend: { position: "bottom" }
-}).render();
+    plotOptions: { pie: { donut: { size: '65%', labels: { show: true, total: { show: true, label: 'JUMLAH', formatter: () => 348 } } } } },
+    legend: { position: "bottom", horizontalAlign: "center", fontSize: '14px' }
+});
+window.chartInstances.overallChartInst.render();
 
 function createSmallDonut(chartId, value, color){
     new ApexCharts(document.querySelector(chartId), {
-        chart:{ type:'donut', height:200 },
-        series:[value, 100-value],
-        labels:["Selesai","Baki"],
-        colors:[color,"#e9ecef"],
-        dataLabels:{ enabled:false },
-        legend:{ show:false },
+        chart:{ type:'donut', height:200 }, series:[value, 100-value], labels:["Selesai","Baki"], colors:[color,"#e9ecef"],
+        dataLabels:{ enabled:false }, legend:{ show:false },
         plotOptions:{ pie:{ donut:{ size:'70%', labels:{ show:true, total:{ show:true, label:'%', formatter:()=>value } } } } }
     }).render();
 }
 ["#chart1","#chart2","#chart3","#chart4","#chart5","#chart6"].forEach((id, i) => createSmallDonut(id, [43,29,10,7,7,5][i], ["#6c757d","#7c4dff","#4caf50","#ff5252","#ffb300","#00acc1"][i]));
 
-new ApexCharts(document.querySelector("#chartJantina"), {
-    chart: { type: 'donut', height: 350 },
-    series: chartDataStore.jantina.val,
-    labels: chartDataStore.jantina.cat,
-    colors: ['#3b82f6', '#ec4899'],
-    legend: { position: 'bottom' }
-}).render();
+window.chartInstances.chartJantinaInst = new ApexCharts(document.querySelector("#chartJantina"), { chart: { type: 'donut', height: 350 }, series: chartDataStore.jantina.val, labels: chartDataStore.jantina.cat, colors: ['#3b82f6', '#ec4899'], legend: { position: 'bottom' } });
+window.chartInstances.chartJantinaInst.render();
 
-new ApexCharts(document.querySelector("#chartKlasifikasi"), {
-    chart: { type: 'donut', height: 350 },
-    series: chartDataStore.klasifikasi.val,
-    labels: chartDataStore.klasifikasi.cat,
-    colors: ['#f59e0b', '#10b981', '#6366f1'],
-    legend: { position: 'bottom' }
-}).render();
+window.chartInstances.chartKlasifikasiInst = new ApexCharts(document.querySelector("#chartKlasifikasi"), { chart: { type: 'donut', height: 350 }, series: chartDataStore.klasifikasi.val, labels: chartDataStore.klasifikasi.cat, colors: ['#f59e0b', '#10b981', '#6366f1'], legend: { position: 'bottom' } });
+window.chartInstances.chartKlasifikasiInst.render();
 
-new ApexCharts(document.querySelector("#chartTujuanUjian"), {
-    chart: { type: 'pie', height: 350 },
-    series: chartDataStore.tujuan.val,
-    labels: chartDataStore.tujuan.cat,
-    colors: ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'],
-    legend: { position: 'bottom' }
-}).render();
+window.chartInstances.chartTujuanUjianInst = new ApexCharts(document.querySelector("#chartTujuanUjian"), { chart: { type: 'pie', height: 350 }, series: chartDataStore.tujuan.val, labels: chartDataStore.tujuan.cat, colors: ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'], legend: { position: 'bottom' } });
+window.chartInstances.chartTujuanUjianInst.render();
 
-new ApexCharts(document.querySelector("#chartStatusJanjiTemu"), {
-    chart: { type: 'pie', height: 350 },
-    series: chartDataStore.janjitemu.val,
-    labels: chartDataStore.janjitemu.cat,
-    colors: ['#3b82f6', '#22c55e', '#ef4444'],
-    legend: { position: 'bottom' }
-}).render();
+window.chartInstances.chartStatusJanjiTemuInst = new ApexCharts(document.querySelector("#chartStatusJanjiTemu"), { chart: { type: 'pie', height: 350 }, series: chartDataStore.janjitemu.val, labels: chartDataStore.janjitemu.cat, colors: ['#3b82f6', '#22c55e', '#ef4444'], legend: { position: 'bottom' } });
+window.chartInstances.chartStatusJanjiTemuInst.render();
 
-new ApexCharts(document.querySelector("#chartMOFStacked"), {
-    series: [
+window.chartInstances.chartMOFStackedInst = new ApexCharts(document.querySelector("#chartMOFStacked"), { 
+    series: [ 
         { name: 'Inventori Tahap Kemarahan Individu (NAS-PI)', data: chartDataStore.mof.naspi }, 
         { name: 'Depression, Anxiety and Stress Scale (DASS-21)', data: chartDataStore.mof.dass21 }, 
         { name: 'Penilaian Gaya Pengurusan Konflik (TKI)', data: chartDataStore.mof.tki }, 
         { name: 'Soal Selidik Komitmen Organisasi (OCQ)', data: chartDataStore.mof.ocq }, 
         { name: 'Ujian Penilaian Stres (PSS-10)', data: chartDataStore.mof.pss10 }, 
-        { name: 'Ujian Skala Harga Diri Rosenberg (RSES)', data: chartDataStore.mof.rses }
-    ],
-    chart: { type: 'bar', height: 420, stacked: true, stackType: '100%', toolbar: { show: false } },
-    plotOptions: { bar: { horizontal: true } },
-    xaxis: { categories: chartDataStore.mof.cat },
-    colors: ['#82d616', '#5e72e4', '#f5365c', '#11cdef', '#8392ab', '#fb6340'],
-    legend: { position: 'top' }
-}).render();
+        { name: 'Ujian Skala Harga Diri Rosenberg (RSES)', data: chartDataStore.mof.rses } 
+    ], 
+    chart: { type: 'bar', height: 420, stacked: true, stackType: '100%', toolbar: { show: false } }, 
+    plotOptions: { bar: { horizontal: true } }, 
+    xaxis: { 
+        categories: chartDataStore.mof.cat,
+        title: { text: "Peratus (%) Selesai Menjawab", style: { fontWeight: 700 } }
+    }, 
+    colors: ['#82d616', '#5e72e4', '#f5365c', '#11cdef', '#8392ab', '#fb6340'], 
+    legend: { position: 'top', horizontalAlign: 'left' } 
+});
+window.chartInstances.chartMOFStackedInst.render();
 
-new ApexCharts(document.querySelector("#chartBahagianMOF"), {
-    series: [{
-        name: 'Peratus Selesai',
-        data: chartDataStore.bahagian.val.map(v => ((v/TOTAL_OVERALL_USERS_COMPLETED)*100).toFixed(1))
-    }],
-    chart: { 
-        type: 'bar', 
-        height: 800, 
-        toolbar: { show: false },
-        parentHeightOffset: 0
-    },
-    plotOptions: { 
-        bar: { 
-            horizontal: true, 
-            distributed: true, 
-            borderRadius: 4, 
-            dataLabels: { position: 'top' } 
-        } 
-    },
-    colors: ['#6366f1', '#0ea5e9', '#10b981', '#ef4444', '#f59e0b', '#8b5cf6', '#14b8a6', '#4f46e5', '#0284c7', '#059669', '#dc2626', '#d97706', '#7c3aed', '#0d9488', '#4338ca', '#0369a1', '#047857', '#b91c1c', '#b45309', '#6d28d9', '#0f766e', '#3730a3', '#075985'],
-    dataLabels: {
-        enabled: true,
-        formatter: function (val) { return val + "%"; },
-        offsetX: 30,
-        style: { fontSize: '10px', colors: ["#333"] }
-    },
-    xaxis: {
-        categories: chartDataStore.bahagian.cat,
-        title: { text: 'Peratus (%) Selesai Menjawab', style: { fontWeight: 600 } },
-        max: 35 
-    },
-    yaxis: {
-        labels: { style: { fontWeight: 600, fontSize: '11px' } }
-    },
-    tooltip: {
-        fixed: { enabled: false },
-        y: {
-            formatter: function(val, { series, seriesIndex, dataPointIndex, w }) {
-                return val + "% (" + chartDataStore.bahagian.val[dataPointIndex] + " orang)";
-            },
-            title: {
-                formatter: (seriesName, { series, seriesIndex, dataPointIndex, w }) => {
-                    return chartDataStore.bahagian.full[dataPointIndex] + ":";
-                }
+// REUSABLE BAR CHART RENDERER
+function renderBarChart(elementId, storeKey) {
+    const instKey = elementId.replace("#", "") + "Inst";
+    window.chartInstances[instKey] = new ApexCharts(document.querySelector(elementId), {
+        series: [{ name: 'Peratus Selesai', data: chartDataStore[storeKey].val.map(v => ((v/TOTAL_OVERALL_USERS_COMPLETED)*100).toFixed(1)) }],
+        chart: { type: 'bar', height: 800, toolbar: { show: false } },
+        plotOptions: { bar: { horizontal: true, distributed: true, borderRadius: 4, dataLabels: { position: 'top' } } },
+        colors: ['#6366f1', '#0ea5e9', '#10b981', '#ef4444', '#f59e0b', '#8b5cf6', '#14b8a6', '#4f46e5', '#0284c7', '#059669', '#dc2626', '#d97706', '#7c3aed', '#0d9488', '#4338ca', '#0369a1', '#047857', '#b91c1c', '#b45309', '#6d28d9', '#0f766e', '#3730a3', '#075985'],
+        dataLabels: { enabled: true, formatter: (val) => val + "%", offsetX: 30, style: { fontSize: '10px', colors: ["#333"] } },
+        xaxis: { 
+            categories: chartDataStore[storeKey].cat, 
+            max: 100,
+            title: { text: "Peratus (%) Selesai Menjawab", style: { fontWeight: 700 } },
+            labels: { formatter: (v) => v + "%" }
+        },
+        yaxis: { labels: { style: { fontWeight: 600 } } },
+        tooltip: { 
+            y: { 
+                formatter: (val, { dataPointIndex }) => {
+                    const fullName = chartDataStore[storeKey].full[dataPointIndex];
+                    return fullName + ": " + val + "% (" + chartDataStore[storeKey].val[dataPointIndex] + " orang)";
+                },
+                title: { formatter: () => "" }
             }
-        }
-    },
-    legend: { show: false }
-}).render();
-
-function toggleMenu(id){
-    event.stopPropagation();
-    document.querySelectorAll('.custom-dropdown, .profile-dropdown').forEach(el=>{ if(el.id !== id) el.classList.remove('active'); });
-    const target = document.getElementById(id);
-    if(target) target.classList.toggle('active');
+        },
+        legend: { show: false }
+    });
+    window.chartInstances[instKey].render();
 }
 
-function prepareAndPrint(btn) {
+renderBarChart("#chartBahagianMOF", "bahagian");
+renderBarChart("#chartBahagianJKDM", "jkdm");
+renderBarChart("#chartBahagianJANM", "janm");
+renderBarChart("#chartBahagianJPPH", "jpph");
+renderBarChart("#chartBahagianLADA", "lada");
+
+function toggleMenu(id){ event.stopPropagation(); document.querySelectorAll('.custom-dropdown, .profile-dropdown').forEach(el=>{ if(el.id !== id) el.classList.remove('active'); }); const target = document.getElementById(id); if(target) target.classList.toggle('active'); }
+
+async function prepareAndPrint(btn, chartKey) {
     const card = btn.closest('.printable-card');
     const printArea = document.getElementById('print-area');
-    printArea.innerHTML = card.innerHTML;
-    setTimeout(() => {
-        window.print();
-        printArea.innerHTML = '';
+    const titleEl = card.querySelector('.chart-title') || card.querySelector('.chart-title-pie');
+    const title = titleEl ? titleEl.innerText : "Laporan Graf";
+    
+    // CAPTURE CHART AS DATA URI TO PREVENT DISAPPEARING
+    let chartImgHtml = '';
+    if (window.chartInstances[chartKey]) {
+        try {
+            const { imgURI } = await window.chartInstances[chartKey].dataURI();
+            chartImgHtml = `<div style="text-align:center; margin-bottom: 20px;"><img src="${imgURI}" style="max-width:100%; height:auto;"></div>`;
+        } catch(e) { console.error(e); }
+    }
+
+    let legendTable = '';
+
+    // LOGIK JADUAL IKUT TAJUK CHART
+    if (title.includes("Keseluruhan Ujian Psikologi")) {
+        legendTable = '<table class="print-legend-table"><thead><tr><th>Nama Ujian</th><th>Bilangan (Orang)</th><th>Peratus (%)</th></tr></thead><tbody>';
+        chartDataStore.overall.cat.forEach((name, i) => {
+            const val = chartDataStore.overall.val[i];
+            const perc = ((val / 348) * 100).toFixed(1);
+            legendTable += `<tr><td>${name}</td><td>${val}</td><td>${perc}%</td></tr>`;
+        });
+        legendTable += '</tbody></table>';
+    }
+    else if (title.includes("Mengikut Jantina")) {
+        legendTable = '<table class="print-legend-table"><thead><tr><th>Jantina</th><th>Bilangan (Orang)</th><th>Peratus (%)</th></tr></thead><tbody>';
+        chartDataStore.jantina.cat.forEach((name, i) => {
+            const val = chartDataStore.jantina.val[i];
+            const total = chartDataStore.jantina.val.reduce((a, b) => a + b, 0);
+            const perc = ((val / total) * 100).toFixed(1);
+            legendTable += `<tr><td>${name}</td><td>${val}</td><td>${perc}%</td></tr>`;
+        });
+        legendTable += '</tbody></table>';
+    }
+    else if (title.includes("Kumpulan Perkhidmatan")) {
+        legendTable = '<table class="print-legend-table"><thead><tr><th>Kumpulan Perkhidmatan</th><th>Bilangan (Orang)</th><th>Peratus (%)</th></tr></thead><tbody>';
+        chartDataStore.klasifikasi.cat.forEach((name, i) => {
+            const val = chartDataStore.klasifikasi.val[i];
+            const total = chartDataStore.klasifikasi.val.reduce((a, b) => a + b, 0);
+            const perc = ((val / total) * 100).toFixed(1);
+            legendTable += `<tr><td>${name}</td><td>${val}</td><td>${perc}%</td></tr>`;
+        });
+        legendTable += '</tbody></table>';
+    }
+    else if (title.includes("Tujuan Pengambilan Ujian")) {
+        legendTable = '<table class="print-legend-table"><thead><tr><th>Tujuan</th><th>Bilangan (Orang)</th><th>Peratus (%)</th></tr></thead><tbody>';
+        chartDataStore.tujuan.cat.forEach((name, i) => {
+            const val = chartDataStore.tujuan.val[i];
+            const total = chartDataStore.tujuan.val.reduce((a, b) => a + b, 0);
+            const perc = ((val / total) * 100).toFixed(1);
+            legendTable += `<tr><td>${name}</td><td>${val}</td><td>${perc}%</td></tr>`;
+        });
+        legendTable += '</tbody></table>';
+    }
+    else if (title.includes("Janji Temu Baharu")) {
+        legendTable = '<table class="print-legend-table"><thead><tr><th>Status Janji Temu</th><th>Bilangan (Orang)</th><th>Peratus (%)</th></tr></thead><tbody>';
+        chartDataStore.janjitemu.cat.forEach((name, i) => {
+            const val = chartDataStore.janjitemu.val[i];
+            const total = chartDataStore.janjitemu.val.reduce((a, b) => a + b, 0);
+            const perc = ((val / total) * 100).toFixed(1);
+            legendTable += `<tr><td>${name}</td><td>${val}</td><td>${perc}%</td></tr>`;
+        });
+        legendTable += '</tbody></table>';
+    }
+    else if (title.includes("Jabatan dan Agensi")) {
+        legendTable = '<table class="print-legend-table"><thead><tr><th>Kategori</th><th>Ujian Psikologi</th><th>Peratus (%)</th><th style="padding-left:20px;">Bilangan (Orang)</th></tr></thead><tbody>';
+        chartDataStore.mof.cat.forEach((dept, deptIdx) => {
+            chartDataStore.mof.testNames.forEach((test, testIdx) => {
+                let val;
+                if(testIdx === 0) val = chartDataStore.mof.naspi[deptIdx];
+                if(testIdx === 1) val = chartDataStore.mof.dass21[deptIdx];
+                if(testIdx === 2) val = chartDataStore.mof.tki[deptIdx];
+                if(testIdx === 3) val = chartDataStore.mof.ocq[deptIdx];
+                if(testIdx === 4) val = chartDataStore.mof.pss10[deptIdx];
+                if(testIdx === 5) val = chartDataStore.mof.rses[deptIdx];
+                let totalDept = chartDataStore.mof.naspi[deptIdx] + chartDataStore.mof.dass21[deptIdx] + chartDataStore.mof.tki[deptIdx] + chartDataStore.mof.ocq[deptIdx] + chartDataStore.mof.pss10[deptIdx] + chartDataStore.mof.rses[deptIdx];
+                let perc = totalDept > 0 ? ((val / totalDept) * 100).toFixed(1) : 0;
+                legendTable += `<tr><td>${dept}</td><td>${test}</td><td>${perc}%</td><td style="padding-left:20px;">${val}</td></tr>`;
+            });
+        });
+        legendTable += '</tbody></table>';
+    } 
+    else {
+        let key = '';
+        if (title.includes("Perbendaharaan Malaysia")) key = 'bahagian';
+        else if (title.includes("JKDM")) key = 'jkdm';
+        else if (title.includes("JANM")) key = 'janm';
+        else if (title.includes("JPPH")) key = 'jpph';
+        else if (title.includes("LADA")) key = 'lada';
+
+        if(key !== '') {
+            legendTable = '<table class="print-legend-table"><thead><tr><th>Bahagian</th><th>Peratus (%)</th><th style="padding-left:20px;">Bilangan (Orang)</th></tr></thead><tbody>';
+            chartDataStore[key].full.forEach((name, i) => {
+                const val = chartDataStore[key].val[i];
+                const perc = ((val / TOTAL_OVERALL_USERS_COMPLETED) * 100).toFixed(1);
+                legendTable += `<tr><td>${name}</td><td>${perc}%</td><td style="padding-left:20px;">${val}</td></tr>`;
+            });
+            legendTable += '</tbody></table>';
+        }
+    }
+
+    // CONSTRUCT FINAL PRINT HTML
+    printArea.innerHTML = `
+        <div style="padding: 20px;">
+            <h3 style="text-align:center; font-family: sans-serif;">${title}</h3>
+            ${chartImgHtml}
+            ${legendTable}
+        </div>
+    `;
+
+    setTimeout(() => { 
+        window.print(); 
+        printArea.innerHTML = ''; 
     }, 500);
 }
 
 function exportToExcel(key) {
     const data = chartDataStore[key];
-    let rows = data.cat.map((l, i) => ({ Kategori: l, Jumlah: data.val[i] }));
+    let rows = data.cat.map((l, i) => ({ Kategori: data.full ? data.full[i] : l, Jumlah: data.val[i], "Peratus (%)": ((data.val[i]/TOTAL_OVERALL_USERS_COMPLETED)*100).toFixed(1) }));
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Data");
     XLSX.writeFile(wb, `Statistik_${key}.xlsx`);
 }
-
 document.addEventListener('click', () => document.querySelectorAll('.custom-dropdown, .profile-dropdown').forEach(el=>el.classList.remove('active')));
 </script>
 </body>
